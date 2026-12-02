@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.publictask.web.rest
 
-import com.fasterxml.jackson.databind.JsonNode
 import com.ritense.valtimoplugins.publictask.service.PublicTaskService
 import org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE
 import org.springframework.http.ResponseEntity
@@ -28,6 +27,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.multipart.MultipartFile
+import tools.jackson.databind.JsonNode
 import java.util.UUID
 
 @RestController

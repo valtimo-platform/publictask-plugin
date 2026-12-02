@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.publictask.service
 
-import com.fasterxml.jackson.core.JsonPointer
-import com.fasterxml.jackson.databind.JsonNode
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.form.domain.FormTaskOpenResultProperties
 import com.ritense.form.service.impl.DefaultFormSubmissionService
@@ -51,6 +49,8 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.multipart.MultipartFile
 import org.springframework.web.util.UriComponentsBuilder
+import tools.jackson.core.JsonPointer
+import tools.jackson.databind.JsonNode
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 import java.util.UUID
@@ -110,7 +110,7 @@ class PublicTaskService(
         val repositoryService = task.processEngineServices.repositoryService
         val versionTag =
             repositoryService
-                .getProcessDefinition(task.processDefinitionId)
+                .getProcessDefinition(task.processDefinitionId!!)
                 .versionTag
                 ?.removePrefix(DETACHED_VERSION_TAG_PREFIX)
                 ?.takeIf { tag -> BLUEPRINT_VERSION_TAG_PREFIXES.any { tag.startsWith(it) } }
@@ -455,8 +455,8 @@ class PublicTaskService(
 
         fun collectFrom(node: JsonNode) {
             if (node.isObject) {
-                node.at(RESOURCE_ID_POINTER).takeIf { it.isTextual }?.let { atResourceId.add(it.textValue()) }
-                node.at(ID_POINTER).takeIf { it.isTextual }?.let { atId.add(it.textValue()) }
+                node.at(RESOURCE_ID_POINTER).takeIf { it.isString }?.let { atResourceId.add(it.asString()) }
+                node.at(ID_POINTER).takeIf { it.isString }?.let { atId.add(it.asString()) }
             }
             node.forEach { collectFrom(it) }
         }
