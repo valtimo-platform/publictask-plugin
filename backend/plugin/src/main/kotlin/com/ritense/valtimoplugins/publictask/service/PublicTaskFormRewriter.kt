@@ -16,11 +16,12 @@
 
 package com.ritense.valtimoplugins.publictask.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.form.domain.FormIoFormDefinition.PROPERTY_KEY
 import com.ritense.form.domain.FormIoFormDefinition.TYPE_KEY
+import com.ritense.valtimo.contract.json.textOrNull
 import com.ritense.valtimoplugins.publictask.domain.PublicTaskAttachment.Companion.STORAGE_PROVIDER_NAME
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ObjectNode
 
 // Valtimo's upload fields render as nothing outside its UI, so they become Form.io `file` components.
 object PublicTaskFormRewriter {
@@ -29,12 +30,12 @@ object PublicTaskFormRewriter {
 
     /** A copy of [formDefinition] in which every upload component uploads to the public task endpoint. */
     fun rewriteUploadComponents(formDefinition: JsonNode): JsonNode =
-        formDefinition.deepCopy<JsonNode>().also { copy ->
+        formDefinition.deepCopy().also { copy ->
             PublicTaskUploadField.forEachUploadComponent(copy) { it.rewriteToPublicTaskUpload() }
         }
 
     private fun ObjectNode.rewriteToPublicTaskUpload() {
-        val componentKey = path(PROPERTY_KEY).textValue()
+        val componentKey = path(PROPERTY_KEY).textOrNull()
         put(TYPE_KEY, "file")
         put("storage", STORAGE_PROVIDER_NAME)
         // Nothing is served back, so a link or preview would fetch a file that does not exist.
