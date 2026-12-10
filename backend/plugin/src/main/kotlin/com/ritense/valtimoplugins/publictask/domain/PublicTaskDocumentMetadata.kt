@@ -16,10 +16,10 @@
 
 package com.ritense.valtimoplugins.publictask.domain
 
-import com.fasterxml.jackson.core.type.TypeReference
 import com.ritense.resource.domain.MetadataType
 import com.ritense.valtimo.contract.json.MapperSingleton
 import io.github.oshai.kotlinlogging.KotlinLogging
+import tools.jackson.core.type.TypeReference
 
 // Written on every file of one public task; the Documenten API cannot default informatieobjecttype or titel.
 data class PublicTaskDocumentMetadata(

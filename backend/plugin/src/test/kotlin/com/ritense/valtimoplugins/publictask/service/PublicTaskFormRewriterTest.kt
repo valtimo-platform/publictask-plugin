@@ -16,14 +16,13 @@
 
 package com.ritense.valtimoplugins.publictask.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.form.domain.submission.formfield.UploadField
 import com.ritense.valtimoplugins.publictask.BaseTest
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import tools.jackson.databind.node.ObjectNode
 
 internal class PublicTaskFormRewriterTest : BaseTest() {
     @ParameterizedTest
@@ -156,7 +155,7 @@ internal class PublicTaskFormRewriterTest : BaseTest() {
     @Test
     fun `the original form definition is not modified`() {
         val form = formWith("""{"key": "bijlage", "type": "valtimo-file", "input": true}""")
-        val before = form.deepCopy<JsonNode>()
+        val before = form.deepCopy()
 
         PublicTaskFormRewriter.rewriteUploadComponents(form)
 

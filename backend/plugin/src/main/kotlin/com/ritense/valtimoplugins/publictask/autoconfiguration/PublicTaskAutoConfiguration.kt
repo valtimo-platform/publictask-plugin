@@ -36,8 +36,8 @@ import org.operaton.bpm.engine.RuntimeService
 import org.springframework.beans.factory.ObjectProvider
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
-import org.springframework.boot.autoconfigure.domain.EntityScan
-import org.springframework.boot.autoconfigure.web.servlet.MultipartProperties
+import org.springframework.boot.persistence.autoconfigure.EntityScan
+import org.springframework.boot.servlet.autoconfigure.MultipartProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.annotation.Order
