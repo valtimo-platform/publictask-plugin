@@ -47,9 +47,9 @@ dependencies {
     compileOnly("org.apache.tika:tika-core:$apacheTikaVersion")
 
     compileOnly("io.github.oshai:kotlin-logging-jvm:$kotlinLoggingVersion")
-    compileOnly("com.fasterxml.jackson.core:jackson-databind")
+    compileOnly("tools.jackson.core:jackson-databind")
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
-    compileOnly("com.fasterxml.jackson.core:jackson-core")
+    compileOnly("tools.jackson.core:jackson-core")
 
     // Templating engine
     compileOnly("org.freemarker:freemarker")
@@ -65,6 +65,7 @@ dependencies {
 
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-webmvc-test")
 
     testImplementation("org.postgresql:postgresql")
 

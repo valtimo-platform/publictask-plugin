@@ -16,11 +16,12 @@
 
 package com.ritense.valtimoplugins.publictask.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.form.domain.FormIoFormDefinition.PROPERTY_KEY
 import com.ritense.form.domain.submission.formfield.UploadField
+import com.ritense.valtimo.contract.json.textOrNull
 import io.github.oshai.kotlinlogging.KotlinLogging
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ObjectNode
 
 /** The upload components of a form definition, and what each accepts. [UploadField] decides what counts as one. */
 object PublicTaskUploadField {
@@ -59,7 +60,7 @@ object PublicTaskUploadField {
         componentKey: String,
     ): ObjectNode? {
         for (child in node) {
-            if (child.isUploadComponent() && child.path(PROPERTY_KEY).textValue() == componentKey) {
+            if (child.isUploadComponent() && child.path(PROPERTY_KEY).textOrNull() == componentKey) {
                 return child as ObjectNode
             }
             find(child, componentKey)?.let { return it }
@@ -71,7 +72,7 @@ object PublicTaskUploadField {
 
     /** Form.io's "Maximum File Size", as bytes. Unreadable means no limit of its own, not a limit of zero. */
     private fun JsonNode.fileMaxSizeInBytes(componentKey: String): Long? {
-        val configured = path(FILE_MAX_SIZE).textValue()?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val configured = path(FILE_MAX_SIZE).textOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: return null
         val parsed = parseFileSize(configured)
         if (parsed == null) {
             logger.warn {
@@ -85,7 +86,7 @@ object PublicTaskUploadField {
     /** Form.io's "File Pattern", or `null` when it narrows nothing. The builder writes `*` into every field. */
     private fun JsonNode.narrowingFilePattern(): String? =
         path(FILE_PATTERN)
-            .textValue()
+            .textOrNull()
             ?.trim()
             ?.takeIf { it.isNotEmpty() && it != "*" }
 

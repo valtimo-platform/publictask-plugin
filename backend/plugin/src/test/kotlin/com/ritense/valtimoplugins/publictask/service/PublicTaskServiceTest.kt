@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.publictask.service
 
-import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import com.ritense.form.domain.FormTaskOpenResultProperties
 import com.ritense.form.service.impl.DefaultFormSubmissionService
 import com.ritense.form.web.rest.dto.FormSubmissionResult
@@ -52,6 +51,7 @@ import org.operaton.bpm.engine.RuntimeService
 import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.springframework.http.HttpStatus
 import org.springframework.mock.web.MockMultipartFile
+import tools.jackson.databind.node.JsonNodeFactory
 import java.time.LocalDate
 import java.util.Optional
 import java.util.UUID

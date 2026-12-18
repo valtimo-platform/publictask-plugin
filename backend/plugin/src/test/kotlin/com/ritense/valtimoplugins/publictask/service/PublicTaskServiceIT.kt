@@ -72,7 +72,7 @@ internal class PublicTaskServiceIT : BaseIntegrationTest() {
             taskService
                 .createTaskQuery()
                 .processInstanceId(publicTask.id)
-                .singleResult()
+                .singleResult()!!
                 .id
         assertThat(urlProcess.businessKey).isEqualTo(publicTask.businessKey)
         assertThat(runtimeService.getVariable(urlProcess.id, "userTaskId")).isEqualTo(userTaskId)
@@ -186,7 +186,7 @@ internal class PublicTaskServiceIT : BaseIntegrationTest() {
                     .createTaskQuery()
                     .processInstanceId(processInstance.id)
                     .taskDefinitionKey(TASK_BEFORE_PUBLIC_TASK)
-                    .singleResult()
+                    .singleResult()!!
                     .id,
             )
         }
@@ -198,7 +198,7 @@ internal class PublicTaskServiceIT : BaseIntegrationTest() {
             .createProcessInstanceQuery()
             .processDefinitionKey(URL_PROCESS_KEY)
             .processInstanceBusinessKey(publicTask.businessKey)
-            .singleResult()
+            .singleResult()!!
 
     private fun versionTagOf(processInstance: ProcessInstance): String? =
         repositoryService.getProcessDefinition(processInstance.processDefinitionId).versionTag
